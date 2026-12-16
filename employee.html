@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحة الموظف • البوابة الداخلية للموظفين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block">
+<link rel="stylesheet" href="assets/css/portal.css">
+<link rel="stylesheet" href="assets/css/dash.css">
+<style>
+  .banner { position: relative; height: 150px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); }
+  .banner img { width: 100%; height: 100%; object-fit: cover; }
+  .banner__text { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,22,59,.9), rgba(11,22,59,.35)); color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 0 24px; }
+  .banner__text h1 { margin: 0 0 4px; font-size: 22px; }
+  .banner__text p { margin: 0; font-size: 13px; opacity: .9; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .kpi { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; }
+  .kpi small { display: block; font-size: 12px; color: var(--text-2); }
+  .kpi strong { font-family: var(--mono); font-size: 26px; }
+  .kpi__ic { width: 40px; height: 40px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .kpi__ic .icon { font-size: 20px; width: 20px; height: 20px; }
+  .two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; align-items: start; }
+  .panel { padding: 20px; }
+  .panel h2 { margin: 0 0 14px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .clock { text-align: center; padding: 8px 0 16px; }
+  .clock__time { font-family: var(--mono); font-size: 30px; font-weight: 600; }
+  .clock__state { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-in { background: var(--teal-dark); color: #fff; border: 0; border-radius: var(--radius); padding: 12px; font-weight: 600; }
+  .btn-out { background: var(--navy); color: #fff; border: 0; border-radius: var(--radius); padding: 12px; font-weight: 600; }
+  .btn-in:disabled, .btn-out:disabled { opacity: .45; cursor: not-allowed; }
+  .tasks { list-style: none; margin: 0; padding: 0; }
+  .tasks li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--border); }
+  .tasks li:first-child { border-top: 0; }
+  .tasks input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--teal-dark); }
+  .tasks .t-title { font-weight: 600; margin: 0; }
+  .tasks .t-title.done { text-decoration: line-through; color: var(--muted); }
+  .tasks .t-meta { font-size: 12px; color: var(--text-2); display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .progress { height: 8px; background: var(--surface-mid); border-radius: 999px; overflow: hidden; margin: 6px 0 14px; }
+  .progress > span { display: block; height: 100%; background: var(--teal-dark); width: 0; transition: width .2s; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: start; padding: 10px 8px; border-top: 1px solid var(--border); }
+  th { font-size: 12px; color: var(--text-2); font-weight: 600; border-top: 0; }
+  .mono { font-family: var(--mono); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .pill--ok { background: #B9FFE6; color: var(--teal-dark); }
+  .pill--late { background: #FFEEDC; color: #7A4300; }
+  .pill--absent { background: #FDE2E2; color: var(--danger); }
+  .pill--pending { background: var(--primary-container); color: var(--navy); }
+  .pill--high { background: #FDE2E2; color: var(--danger); }
+  .pill--med { background: #FFEEDC; color: #7A4300; }
+  .pill--low { background: var(--surface-mid); color: var(--text-2); }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } .kpis { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
+    <a class="sidebar__logo" href="index.html"><img src="assets/img/logo-r.png" alt="جامعة عبدالله السالم"></a>
+    <label class="sidebar__search">
+      <span class="sr-only">بحث في القائمة</span>
+      <span class="icon" aria-hidden="true">search</span>
+      <input type="search" placeholder="بحث في القائمة...">
+    </label>
+    <nav>
+      <ul class="nav">
+        <li class="nav__item"><a class="nav__link" href="index.html"><span class="icon" aria-hidden="true">home</span>الرئيسية</a></li>
+        <li class="nav__item"><a class="nav__link" href="index-2.html"><span class="icon" aria-hidden="true">dashboard</span>الرئيسية 2</a></li>
+        <li class="nav__item"><a class="nav__link" href="employee.html"><span class="icon" aria-hidden="true">task_alt</span>مهامي</a></li>
+        <li class="nav__item">
+          <button class="nav__link" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">bolt</span>الخدمات السريعة<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub">
+            <li><a class="nav__link" href="#"><span class="icon" aria-hidden="true">mail</span>المراسلات</a></li>
+            <li><a class="nav__link" href="#"><span class="icon" aria-hidden="true">headset_mic</span>الخدمات والدعم</a></li>
+            <li><a class="nav__link" href="requests/RequestsLanding.html"><span class="icon" aria-hidden="true">assignment</span>طلب خدمة</a></li>
+            <li><a class="nav__link" href="#"><span class="icon" aria-hidden="true">meeting_room</span>حجز قاعة</a></li>
+            <li><a class="nav__link" href="#"><span class="icon" aria-hidden="true">schedule</span>نظام الحضور والانصراف</a></li>
+          </ul>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">assignment</span>طلبات الأنظمة والمشاريع<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub">
+            <li><a class="nav__link" href="requests/RequestsLanding.html"><span class="icon" aria-hidden="true">add_circle</span>تقديم طلب جديد</a></li>
+            <li><a class="nav__link" href="requests/MyRequests.html"><span class="icon" aria-hidden="true">list_alt</span>طلباتي</a></li>
+            <li><a class="nav__link" href="requests/DeptApproval.html"><span class="icon" aria-hidden="true">approval</span>اعتماد طلبات الموظفين</a></li>
+            <li><a class="nav__link" href="requests/RequirementsBRD.html"><span class="icon" aria-hidden="true">description</span>جمع المتطلبات (BRD)</a></li>
+            <li><a class="nav__link" href="requests/DigitalDirectorApprovals.html"><span class="icon" aria-hidden="true">verified</span>اعتمادات الشراء والطرح</a></li>
+            <li><a class="nav__link" href="requests/SectionReview.html"><span class="icon" aria-hidden="true">forum</span>طلبات الدراسة وإبداء الرأي</a></li>
+            <li><a class="nav__link" href="requests/NotificationsCenter.html"><span class="icon" aria-hidden="true">notifications</span>مركز الإشعارات</a></li>
+          </ul>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">campaign</span>إدارة الإعلانات والتعاميم<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub">
+            <li><a class="nav__link" href="announcement.html"><span class="icon" aria-hidden="true">newspaper</span>الإعلانات</a></li>
+            <li><a class="nav__link" href="circular.html"><span class="icon" aria-hidden="true">description</span>التعاميم</a></li>
+            <li><a class="nav__link" href="admin-announcements.html"><span class="icon" aria-hidden="true">edit_note</span>إدارة الإعلانات</a></li>
+          </ul>
+        </li>
+        <li class="nav__item is-open">
+          <button class="nav__link" type="button" aria-expanded="true"><span class="icon" aria-hidden="true">badge</span>صفحات الموظفين<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub">
+            <li><a class="nav__link is-active" href="employee.html" aria-current="page"><span class="icon" aria-hidden="true">person</span>صفحة الموظف</a></li>
+            <li><a class="nav__link" href="manager.html"><span class="icon" aria-hidden="true">supervisor_account</span>صفحة المسؤول</a></li>
+          </ul>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">settings</span>إعدادات النظام<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub"><li><a class="nav__link" href="#">قريباً</a></li></ul>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">headset_mic</span>الخدمات والدعم<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub"><li><a class="nav__link" href="#">قريباً</a></li></ul>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">group</span>شؤون الموظفين<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub"><li><a class="nav__link" href="#">قريباً</a></li></ul>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">badge</span>إدارة التوظيف<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub"><li><a class="nav__link" href="#">قريباً</a></li></ul>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">school</span>إدارة نظام البعثات<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub"><li><a class="nav__link" href="#">قريباً</a></li></ul>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">how_to_reg</span>الحضور والانصراف للمحاضرات<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub"><li><a class="nav__link" href="#">قريباً</a></li></ul>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">rate_review</span>إعدادات اللجان والتقييم<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub"><li><a class="nav__link" href="#">قريباً</a></li></ul>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">event_note</span>إدارة الحجوزات<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub"><li><a class="nav__link" href="#">قريباً</a></li></ul>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">mail</span>المراسلات<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub"><li><a class="nav__link" href="#">قريباً</a></li></ul>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">inventory_2</span>أرشفة الملفات<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub"><li><a class="nav__link" href="#">قريباً</a></li></ul>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">groups</span>إدارة الاجتماعات<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub"><li><a class="nav__link" href="#">قريباً</a></li></ul>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">account_tree</span>إدارة المشاريع<span class="icon chev" aria-hidden="true">expand_more</span></button>
+          <ul class="nav__sub">
+            <li><a class="nav__link" href="portfolio.html"><span class="icon" aria-hidden="true">monitoring</span>لوحة المحفظة</a></li>
+            <li><a class="nav__link" href="projects.html"><span class="icon" aria-hidden="true">dashboard</span>لوحة مكتب المشاريع</a></li>
+            <li><a class="nav__link" href="requests/PMOReview.html"><span class="icon" aria-hidden="true">rate_review</span>مراجعة الطلب</a></li>
+            <li><a class="nav__link" href="requests/PMOAssessment.html"><span class="icon" aria-hidden="true">calculate</span>التقدير وتحديد التنفيذ</a></li>
+            <li><a class="nav__link" href="requests/DevelopmentBacklog.html"><span class="icon" aria-hidden="true">format_list_numbered</span>قائمة التطوير</a></li>
+            <li><a class="nav__link" href="requests/ExternalTendering.html"><span class="icon" aria-hidden="true">gavel</span>متابعة الطرح الخارجي</a></li>
+            <li><a class="nav__link" href="requests/ModuleSettings.html"><span class="icon" aria-hidden="true">tune</span>الإعدادات</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="scrim"></div>
+  <div class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="icon-btn menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="القائمة"><span class="icon" aria-hidden="true">menu</span></button>
+        <h1 style="font-size:16px;margin:0">صفحة الموظف</h1>
+      </div>
+      <div class="topbar__actions">
+        <a class="btn btn--primary btn--pill" href="manager.html">صفحة المسؤول</a>
+      </div>
+    </header>
+
+    <main class="content" style="display:flex;flex-direction:column;gap:20px">
+      <div class="emp-grid">
+        <!-- Attendance + delays -->
+        <section class="card dcard" aria-labelledby="d-att">
+          <div class="dcard__head">
+            <div><h2 id="d-att"><span class="icon" aria-hidden="true">fingerprint</span>الحضور والانصراف</h2><p>حركات الشهر والتأخيرات</p></div>
+            <div class="dcard__tools"><button class="collapse-btn" type="button" aria-expanded="true" aria-label="طي البطاقة" data-collapse><span class="icon" aria-hidden="true">expand_more</span></button></div>
+          </div>
+          <div class="dcard__body">
+            <p class="dcard__sub">حركات الحضور والانصراف • الشهر الحالي</p>
+            <div class="att-donut-row">
+              <div class="donut"><svg id="att-donut" aria-label="توزيع أيام الحضور"></svg><div class="donut__c"><b class="big" id="att-c">22</b><small id="att-s">يوم عمل</small></div></div>
+              <ul class="dash-legend" id="att-legend"></ul>
+            </div>
+            <div class="att-foot">
+              <span>استئذانات هذا الشهر <b class="n">2</b></span>
+              <span>رصيد الإجازة <b class="g">18</b> يوم</span>
+              <a class="btn btn--secondary" href="#">تقرير الحضور <span class="icon" aria-hidden="true" style="font-size:16px">chevron_left</span></a>
+            </div>
+            <hr class="dsep">
+            <div class="delay-head"><h3>التأخيرات • الشهر الحالي</h3><span class="over-badge" id="d-badge">تجاوز الحد المسموح</span></div>
+            <div class="month-sw"><button type="button" id="m-prev" aria-label="الشهر السابق"><span class="icon">chevron_right</span></button><span id="m-name">ديسمبر 2026</span><button type="button" id="m-next" aria-label="الشهر التالي"><span class="icon">chevron_left</span></button></div>
+            <div class="delay-total"><b id="d-min">200</b><small>دقيقة من <span id="d-allow">105</span> مسموحة</small></div>
+            <div class="delay-bar"><span id="d-bar"></span></div>
+            <div class="delay-meta"><span id="d-over">تجاوز الحد بـ 95 دقيقة</span><span>عدد مرات التأخير: <b id="d-times">7</b></span></div>
+            <div class="weeks" id="weeks"></div>
+          </div>
+        </section>
+
+        <!-- Task status -->
+        <section class="card dcard" aria-labelledby="d-tasks">
+          <div class="dcard__head">
+            <div><h2 id="d-tasks"><span class="icon" aria-hidden="true">bar_chart</span>حالة مهامي</h2></div>
+            <div class="dcard__tools"><select class="dsel" id="t-period" aria-label="الفترة"><option value="this">هذا الشهر</option><option value="last">الشهر الماضي</option></select><button class="collapse-btn" type="button" aria-expanded="true" aria-label="طي البطاقة" data-collapse><span class="icon" aria-hidden="true">expand_more</span></button></div>
+          </div>
+          <div class="dcard__body">
+            <p class="dcard__sub" style="text-align:center">مهامي حسب الحالة</p>
+            <div class="rings-row">
+              <div class="rings"><svg id="rings" aria-label="المهام حسب الحالة"></svg><b id="t-total">20</b></div>
+              <ul class="dash-legend" id="t-legend"></ul>
+            </div>
+            <hr class="dsep">
+            <p class="dcard__sub" style="text-align:center">مهامي حسب النوع</p>
+            <div class="vbars">
+              <div class="vbars__plot"><div class="vbars__grid"><span></span><span></span><span></span><span></span><span></span></div><div class="vbars__cols" id="vcols"></div></div>
+              <div class="vbars__y"><span>12</span><span>9</span><span>6</span><span>3</span><span>0</span></div>
+              <div class="vbars__x" id="vx"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mailbox -->
+        <section class="card dcard" aria-labelledby="d-mail">
+          <div class="dcard__head">
+            <div><h2 id="d-mail"><span class="icon" aria-hidden="true">mail</span>صندوق مراسلاتي</h2><p>وارد وصادر ومسودات</p></div>
+            <div class="dcard__tools"><button class="collapse-btn" type="button" aria-expanded="true" aria-label="طي البطاقة" data-collapse><span class="icon" aria-hidden="true">expand_more</span></button></div>
+          </div>
+          <div class="dcard__body">
+            <p class="dcard__sub">لوحة المراسلات <span style="color:var(--text-2);font-weight:500">عدد المذكرات حسب الحالة</span></p>
+            <div class="hbars__plot"><div class="hbars" id="hbars"></div></div>
+            <div class="hbars__x"><span></span><div><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span></div></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="two">
+        <section class="card panel" aria-labelledby="att-h">
+          <h2 id="att-h">تسجيل الحضور اليوم <span class="pill pill--pending" id="att-state">لم تسجل بعد</span></h2>
+          <div class="clock">
+            <div class="clock__time" id="clock">--:--</div>
+            <div class="clock__state" id="att-msg">لم تسجل الحضور اليوم</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-in" id="btn-in" type="button">تسجيل الحضور</button>
+            <button class="btn-out" id="btn-out" type="button" disabled>تسجيل الانصراف</button>
+          </div>
+        </section>
+        <section class="card panel" aria-labelledby="task-h">
+          <h2 id="task-h">قائمة مهامي <span class="mono" id="task-count">1 / 6</span></h2>
+          <div class="progress" aria-hidden="true"><span id="task-bar"></span></div>
+          <ul class="tasks" id="tasks">
+            <li>
+              <input type="checkbox" aria-label="إنهاء المهمة">
+              <div><p class="t-title">مراجعة طلبات بطاقات الدخول</p>
+                <div class="t-meta"><span class="pill pill--high">عالية</span><span class="mono">الاستحقاق 16/12/2026</span></div></div>
+            </li>
+            <li>
+              <input type="checkbox" aria-label="إنهاء المهمة">
+              <div><p class="t-title">تحديث بيانات الحضور للقسم</p>
+                <div class="t-meta"><span class="pill pill--med">متوسطة</span><span class="mono">الاستحقاق 18/12/2026</span></div></div>
+            </li>
+            <li>
+              <input type="checkbox" aria-label="إنهاء المهمة" checked>
+              <div><p class="t-title done">تسجيل حضور ورشة الذكاء الاصطناعي</p>
+                <div class="t-meta"><span class="pill pill--low">منخفضة</span><span class="mono">الاستحقاق 22/12/2026</span></div></div>
+            </li>
+            <li>
+              <input type="checkbox" aria-label="إنهاء المهمة">
+              <div><p class="t-title">تعبئة نموذج تقييم الأداء الذاتي</p>
+                <div class="t-meta"><span class="pill pill--med">متوسطة</span><span class="mono">الاستحقاق 20/12/2026</span></div></div>
+            </li>
+            <li>
+              <input type="checkbox" aria-label="إنهاء المهمة">
+              <div><p class="t-title">الرد على المراسلات الواردة</p>
+                <div class="t-meta"><span class="pill pill--high">عالية</span><span class="mono">الاستحقاق 15/12/2026</span></div></div>
+            </li>
+            <li>
+              <input type="checkbox" aria-label="إنهاء المهمة">
+              <div><p class="t-title">أرشفة المراسلات المنتهية</p>
+                <div class="t-meta"><span class="pill pill--low">منخفضة</span><span class="mono">الاستحقاق 19/12/2026</span></div></div>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <div class="foot-note"><span><span class="icon" aria-hidden="true" style="font-size:14px;vertical-align:-2px">schedule</span> بتوقيت دولة الكويت</span><span>جامعة عبدالله السالم</span></div>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 جامعة عبدالله السالم — للاستخدام الداخلي</span>
+      <span class="mono" dir="ltr">+965 24637000 • info@aasu.edu.kw</span>
+    </footer>
+  </div>
+</div>
+<script src="assets/js/portal.js"></script>
+<script src="assets/js/dash.js"></script>
+<script>
+(function () {
+  function esc(t) { var x = document.createElement("div"); x.textContent = t; return x.innerHTML; }
+  // Collapse buttons
+  document.querySelectorAll("[data-collapse]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var body = b.closest(".dcard").querySelector(".dcard__body");
+      var open = b.getAttribute("aria-expanded") === "true";
+      body.hidden = open; b.setAttribute("aria-expanded", String(!open));
+      b.querySelector(".icon").textContent = open ? "expand_less" : "expand_more";
+    });
+  });
+
+  // Attendance donut
+  var A = [{ key: "p", label: "حضور", value: 14, color: "#179A7A", cls: "c-green" }, { key: "l", label: "تأخير", value: 7, color: "#8B6BD6", cls: "c-purple" }, { key: "a", label: "غياب", value: 1, color: "#E0546A", cls: "c-red" }];
+  var at = A.reduce(function (s, x) { return s + x.value; }, 0);
+  drawDonut(document.getElementById("att-donut"), A, { center: document.getElementById("att-c"), sub: document.getElementById("att-s"), totalLabel: "يوم عمل" });
+  document.getElementById("att-legend").innerHTML = A.map(function (x) {
+    return '<li class="' + x.cls + '"><i style="background:' + x.color + '"></i><span>' + x.label + '</span><b>' + x.value + '</b><span>' + Math.round(x.value / at * 100) + '%</span></li>';
+  }).join("");
+
+  // Delays by month
+  var M = [
+    { name: "نوفمبر 2026", min: 80, allow: 105, times: 3, weeks: [20, 35, 15, 10] },
+    { name: "ديسمبر 2026", min: 200, allow: 105, times: 7, weeks: [45, 60, 40, 55] }
+  ];
+  var mi = 1;
+  function delays() {
+    var m = M[mi], over = m.min - m.allow, ok = over <= 0, top = Math.max.apply(null, m.weeks);
+    document.getElementById("m-name").textContent = m.name;
+    document.getElementById("m-prev").disabled = mi === 0;
+    document.getElementById("m-next").disabled = mi === M.length - 1;
+    var dm = document.getElementById("d-min"); dm.textContent = m.min; dm.classList.toggle("ok", ok);
+    document.getElementById("d-allow").textContent = m.allow;
+    var bar = document.getElementById("d-bar"); bar.style.width = Math.min(m.min / m.allow * 100, 100) + "%"; bar.classList.toggle("ok", ok);
+    var badge = document.getElementById("d-badge"); badge.textContent = ok ? "ضمن الحد المسموح" : "تجاوز الحد المسموح"; badge.classList.toggle("ok", ok);
+    document.getElementById("d-over").textContent = ok ? "متبقي " + (-over) + " دقيقة من الحد" : "تجاوز الحد بـ " + over + " دقيقة";
+    document.getElementById("d-times").textContent = m.times;
+    document.getElementById("weeks").innerHTML = m.weeks.map(function (v, i) {
+      var t = v === top ? " top" : "";
+      return '<div class="week"><span class="v' + t + '">' + v + '</span><span class="col' + t + '" style="height:' + (v / 70 * 80) + 'px"></span><small>الأسبوع ' + (i + 1) + '</small></div>';
+    }).join("");
+  }
+  document.getElementById("m-prev").addEventListener("click", function () { if (mi > 0) { mi--; delays(); } });
+  document.getElementById("m-next").addEventListener("click", function () { if (mi < M.length - 1) { mi++; delays(); } });
+  delays();
+
+  // Tasks: rings + vertical bars
+  var T = {
+    "this": { status: [["لم تبدأ", 4, "#8B6BD6", "c-purple"], ["قيد التنفيذ", 6, "#3B6FE0", "c-blue"], ["مكتمل", 10, "#179A7A", "c-green"]], types: [["المراسلات", 9, "#3B6FE0"], ["طلب مساعدة", 5, "#8B6BD6"], ["طلب خدمة", 6, "#179A7A"]] },
+    "last": { status: [["لم تبدأ", 2, "#8B6BD6", "c-purple"], ["قيد التنفيذ", 3, "#3B6FE0", "c-blue"], ["مكتمل", 13, "#179A7A", "c-green"]], types: [["المراسلات", 7, "#3B6FE0"], ["طلب مساعدة", 4, "#8B6BD6"], ["طلب خدمة", 7, "#179A7A"]] }
+  };
+  var NS = "http://www.w3.org/2000/svg";
+  function rings(st) {
+    var svg = document.getElementById("rings"), total = st.reduce(function (s, x) { return s + x[1]; }, 0);
+    svg.setAttribute("viewBox", "0 0 200 200"); svg.innerHTML = "";
+    st.forEach(function (x, i) {
+      var r = 88 - i * 20, c = 2 * Math.PI * r, len = x[1] / total * c;
+      var tr = document.createElementNS(NS, "circle"); tr.setAttribute("cx", 100); tr.setAttribute("cy", 100); tr.setAttribute("r", r);
+      tr.setAttribute("fill", "none"); tr.setAttribute("stroke", "#EEF0F6"); tr.setAttribute("stroke-width", 12); svg.appendChild(tr);
+      var a = document.createElementNS(NS, "circle"); a.setAttribute("cx", 100); a.setAttribute("cy", 100); a.setAttribute("r", r);
+      a.setAttribute("fill", "none"); a.setAttribute("stroke", x[2]); a.setAttribute("stroke-width", 12); a.setAttribute("stroke-linecap", "round");
+      a.setAttribute("stroke-dasharray", len + " " + c); a.setAttribute("transform", "rotate(-90 100 100)");
+      var t = document.createElementNS(NS, "title"); t.textContent = x[0] + ": " + x[1]; a.appendChild(t);
+      svg.appendChild(a);
+    });
+    document.getElementById("t-total").textContent = total;
+    document.getElementById("t-legend").innerHTML = st.map(function (x) {
+      return '<li class="' + x[3] + '"><i></i><span>' + x[0] + '</span><b>' + x[1] + '</b><span>' + Math.round(x[1] / total * 100) + '%</span></li>';
+    }).join("");
+  }
+  function vbars(ty) {
+    document.getElementById("vcols").innerHTML = ty.map(function (x) {
+      return '<div class="vbar"><b>' + x[1] + '</b><span style="height:' + (x[1] / 12 * 100) + '%;background:' + x[2] + '"></span></div>';
+    }).join("");
+    document.getElementById("vx").innerHTML = ty.map(function (x) { return '<span>' + x[0] + '</span>'; }).join("");
+  }
+  function tasks() { var d = T[document.getElementById("t-period").value]; rings(d.status); vbars(d.types); }
+  document.getElementById("t-period").addEventListener("change", tasks);
+  tasks();
+
+  // Mailbox horizontal bars
+  var H = [["وارد غير مقروء", 4, "mail", "c-blue"], ["مذكرات مصدرة", 12, "send", "c-green"], ["المسودات", 2, "edit", "c-red"]];
+  document.getElementById("hbars").innerHTML = H.map(function (x) {
+    return '<div class="hbar ' + x[3] + '"><div class="hbar__l"><span>' + x[0] + '</span><span class="hbar__ic"><span class="icon" aria-hidden="true">' + x[2] + '</span></span></div>' +
+      '<div class="hbar__track"><span style="width:calc((100% - 34px) * ' + (x[1] / 12) + ')"></span><b>' + x[1] + '</b></div></div>';
+  }).join("");
+})();
+</script>
+<script>
+(function () {
+  // Clock
+  var clock = document.getElementById('clock');
+  function tick() {
+    var d = new Date();
+    clock.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  tick(); setInterval(tick, 30000);
+
+  // Check-in / check-out (UI state only)
+  var btnIn = document.getElementById('btn-in');
+  var btnOut = document.getElementById('btn-out');
+  var msg = document.getElementById('att-msg');
+  var state = document.getElementById('att-state');
+  function nowLabel() {
+    var d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  btnIn.addEventListener('click', function () {
+    var t = nowLabel();
+    msg.textContent = 'تم تسجيل الحضور الساعة ' + t;
+    state.textContent = 'حاضر'; state.className = 'pill pill--ok';
+    btnIn.disabled = true; btnOut.disabled = false;
+  });
+  btnOut.addEventListener('click', function () {
+    var t = nowLabel();
+    msg.textContent = 'تم تسجيل الانصراف الساعة ' + t;
+    state.textContent = 'انصرف'; state.className = 'pill pill--pending';
+    btnOut.disabled = true;
+  });
+
+  // Tasks progress
+  var list = document.getElementById('tasks');
+  var bar = document.getElementById('task-bar');
+  var count = document.getElementById('task-count');
+  var open = document.getElementById('open-count');
+  function refreshTasks() {
+    var boxes = list.querySelectorAll('input[type="checkbox"]');
+    var done = 0;
+    boxes.forEach(function (b) {
+      b.nextElementSibling.querySelector('.t-title').classList.toggle('done', b.checked);
+      if (b.checked) done++;
+    });
+    count.textContent = done + ' / ' + boxes.length;
+    bar.style.width = (done / boxes.length * 100) + '%';
+    if (open) open.textContent = boxes.length - done;
+  }
+  list.addEventListener('change', refreshTasks);
+  refreshTasks();
+
+  // Excuse for delay (UI only)
+  var ex = document.getElementById('btn-excuse');
+  if (ex) ex.addEventListener('click', function () { ex.textContent = 'تم فتح نموذج العذر'; });
+})();
+</script>
+</body>
+</html>

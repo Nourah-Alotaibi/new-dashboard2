@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الإجراء حسب الحالة • AASU</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-brand': '#0B163B',
+        'amber-gold': '#F5A600',
+        'teal-mint': '#00B894',
+        'status-green': '#15803D',
+        'status-green-bg': '#DCFCE7',
+        'status-amber': '#B45309',
+        'status-amber-bg': '#FEF3C7',
+        'status-red': '#B91C1C',
+        'status-red-bg': '#FEE2E2',
+        'status-grey': '#475569',
+        'status-grey-bg': '#F1F5F9',
+        'light-primary': '#0B163B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE1FF',
+        'light-on-primary-container': '#0E193E',
+        'light-secondary': '#006B55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B9FFE6',
+        'light-on-secondary-container': '#00382B',
+        'light-tertiary': '#815600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDC',
+        'light-on-tertiary-container': '#442B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FBF8FC',
+        'light-surface-dim': '#DCD9DD',
+        'light-surface-bright': '#FBF8FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#F0EDF1',
+        'light-surface-container-high': '#EAE7EB',
+        'light-surface-container-highest': '#E4E1E5',
+        'light-on-surface': '#1B1B1E',
+        'light-on-surface-variant': '#45464E',
+        'light-outline': '#76767F',
+        'light-outline-variant': '#C6C5CF',
+        'light-inverse-surface': '#303033',
+        'light-inverse-on-surface': '#F3F0F4',
+        'dark-primary': '#BBC4F3',
+        'dark-on-primary': '#242E54',
+        'dark-primary-container': '#0B163B',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#4BDDB7',
+        'dark-on-secondary': '#00382B',
+        'dark-secondary-container': '#005140',
+        'dark-on-secondary-container': '#B9FFE6',
+        'dark-tertiary': '#FFBA4B',
+        'dark-on-tertiary': '#442B00',
+        'dark-tertiary-container': '#624000',
+        'dark-on-tertiary-container': '#FFEEDC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131316',
+        'dark-on-background': '#E4E1E5',
+        'dark-surface': '#131316',
+        'dark-surface-dim': '#131316',
+        'dark-surface-bright': '#39393C',
+        'dark-surface-container-lowest': '#0E0E11',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#2A2A2D',
+        'dark-surface-container-highest': '#353437',
+        'dark-on-surface': '#E4E1E5',
+        'dark-on-surface-variant': '#C6C5CF',
+        'dark-outline': '#909099',
+        'dark-outline-variant': '#45464E',
+        'dark-inverse-surface': '#E4E1E5',
+        'dark-inverse-on-surface': '#303033',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Module Sidebar (Right in RTL) -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-primary text-light-on-primary p-gutter-md flex flex-col gap-gutter-md">
+      <div class="bg-light-surface-container-lowest rounded-md px-gutter-md py-gutter-sm flex items-center justify-center">
+        <img src="../assets/img/logo-r.png" alt="جامعة عبدالله السالم" class="h-10 w-auto object-contain">
+      </div>
+
+      <nav aria-label="القائمة الرئيسية للوحدة" class="flex flex-col gap-gutter-sm">
+        <a href="../index.html" class="px-gutter-sm py-gutter-xs rounded text-light-primary-container hover:bg-light-on-primary-container font-label text-label-md">الرئيسية</a>
+
+        <div class="bg-light-on-primary-container rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-amber-gold px-gutter-xs">طلبات الأنظمة والمشاريع</span>
+
+          <span class="font-label text-label-sm text-light-primary-container px-gutter-xs pt-gutter-xs">مقدم الطلب</span>
+          <a href="RequestsLanding.html" class="px-gutter-sm py-gutter-xs rounded text-light-on-primary hover:bg-light-primary font-label text-label-md">تقديم طلب جديد</a>
+          <a href="MyRequests.html" class="px-gutter-sm py-gutter-xs rounded bg-amber-gold text-light-primary font-label text-label-md">طلباتي</a>
+
+          <span class="font-label text-label-sm text-light-primary-container px-gutter-xs pt-gutter-xs">المدير</span>
+          <a href="DeptApproval.html" class="px-gutter-sm py-gutter-xs rounded text-light-on-primary hover:bg-light-primary font-label text-label-md">اعتماد طلبات الموظفين</a>
+
+          <span class="font-label text-label-sm text-light-primary-container px-gutter-xs pt-gutter-xs">مكتب المشاريع</span>
+          <a href="PMOTriage.html" class="px-gutter-sm py-gutter-xs rounded text-light-on-primary hover:bg-light-primary font-label text-label-md">لوحة مكتب المشاريع</a>
+          <a href="DevelopmentBacklog.html" class="px-gutter-sm py-gutter-xs rounded text-light-on-primary hover:bg-light-primary font-label text-label-md">قائمة التطوير</a>
+          <a href="ExternalTendering.html" class="px-gutter-sm py-gutter-xs rounded text-light-on-primary hover:bg-light-primary font-label text-label-md">متابعة الطرح الخارجي</a>
+          <a href="ModuleSettings.html" class="px-gutter-sm py-gutter-xs rounded text-light-on-primary hover:bg-light-primary font-label text-label-md">الإعدادات</a>
+
+          <span class="font-label text-label-sm text-light-primary-container px-gutter-xs pt-gutter-xs">محلل الأعمال</span>
+          <a href="RequirementsBRD.html" class="px-gutter-sm py-gutter-xs rounded text-light-on-primary hover:bg-light-primary font-label text-label-md">جمع المتطلبات</a>
+
+          <span class="font-label text-label-sm text-light-primary-container px-gutter-xs pt-gutter-xs">مدير خدمات الرقمنة</span>
+          <a href="DigitalDirectorApprovals.html" class="px-gutter-sm py-gutter-xs rounded text-light-on-primary hover:bg-light-primary font-label text-label-md">اعتمادات الشراء والطرح</a>
+
+          <span class="font-label text-label-sm text-light-primary-container px-gutter-xs pt-gutter-xs">القسم المختص</span>
+          <a href="SectionReview.html" class="px-gutter-sm py-gutter-xs rounded text-light-on-primary hover:bg-light-primary font-label text-label-md">طلبات الدراسة وإبداء الرأي</a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Breadcrumb Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+          <a href="../index.html" class="hover:underline">الرئيسية</a>
+          <span>/</span>
+          <a href="MyRequests.html" class="hover:underline">طلباتي</a>
+          <span>/</span>
+          <span class="font-title text-title-md text-light-on-surface">لوحة الإجراء حسب الحالة</span>
+        </div>
+        <a href="RequestDetail.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high">
+          <span>العودة لتفاصيل الطلب</span>
+        </a>
+      </header>
+
+      <div class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm font-label text-label-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary/10 text-light-primary">تبويب 2: طلباتي والمتابعة</span>
+          <span class="text-light-on-surface-variant">الشاشة 3 من 4 في التبويب</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <a href="RequestDetail.html" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container">→ السابق: تفاصيل الطلب</a>
+          <a href="NotificationsCenter.html" class="px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary hover:opacity-90">التالي: مركز الإشعارات ←</a>
+        </div>
+      </div>
+
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">لوحة الإجراء حسب الحالة</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">تظهر لوحة واحدة أعلى «تفاصيل الطلب» حسب حالته؛ البطاقات التي فيها أزرار تتطلب إجراءً من مقدم الطلب.</p>
+        </div>
+
+        <div id="state-toast" class="hidden bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm font-body text-body-md"></div>
+
+        <!-- 3-Column Grid of All Lifecycle Status Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+
+          <!-- 1. Draft -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-status-grey-bg text-status-grey font-label text-label-sm">مسودة</span>
+            <h2 class="font-title text-title-md text-light-on-surface">مسودة</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">لم يُرسل الطلب بعد.</p>
+            <div class="mt-auto flex flex-wrap gap-gutter-xs pt-gutter-sm">
+              <a href="RequestEnhancement.html" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">إكمال الطلب</a>
+              <button type="button" onclick="notify(&#39;تم حذف المسودة.&#39;)" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant text-light-on-surface font-label text-label-md">حذف المسودة</button>
+            </div>
+          </article>
+
+          <!-- 2. Pending Manager -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-status-amber-bg text-status-amber font-label text-label-sm">بانتظار اعتماد المدير</span>
+            <h2 class="font-title text-title-md text-light-on-surface">بانتظار اعتماد المدير</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">عند د. خالد المطيري منذ يوم واحد. المهلة 3 أيام عمل.</p>
+            <div class="mt-auto flex flex-col gap-gutter-xs pt-gutter-sm">
+              <button type="button" onclick="notify(&#39;تم إلغاء الطلب بنجاح.&#39;)" class="self-start px-gutter-md py-gutter-xs rounded border border-status-red text-status-red font-label text-label-md">إلغاء الطلب</button>
+              <span class="font-body text-body-sm text-light-on-surface-variant">الإلغاء متاح حتى بدء جمع المتطلبات.</span>
+            </div>
+          </article>
+
+          <!-- 3. Returned for Edit -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-status-red-bg text-status-red font-label text-label-sm">أُعيد إليك للتعديل</span>
+            <h2 class="font-title text-title-md text-light-on-surface">أُعيد إليك للتعديل</h2>
+            <div class="bg-light-surface-container-low rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">د. خالد المطيري • <span class="tabular-nums">11/12/2026</span></span>
+              <p class="font-body text-body-sm text-light-on-surface text-balance">يرجى توضيح عدد الطلبة المستفيدين وإرفاق نموذج التقرير الحالي.</p>
+            </div>
+            <div class="mt-auto flex flex-wrap gap-gutter-xs pt-gutter-sm">
+              <a href="RequestEnhancement.html" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">تعديل الطلب وإعادة إرساله</a>
+              <button type="button" onclick="notify(&#39;تم إلغاء الطلب.&#39;)" class="px-gutter-md py-gutter-xs rounded border border-status-red text-status-red font-label text-label-md">إلغاء الطلب</button>
+            </div>
+          </article>
+
+          <!-- 4. PMO Review -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">قيد مراجعة مكتب المشاريع</span>
+            <h2 class="font-title text-title-md text-light-on-surface">قيد مراجعة مكتب المشاريع</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">يراجع المكتب طلبك خلال يومي عمل. يمكنك إرسال تحديث من المراسلات.</p>
+            <div class="mt-auto pt-gutter-sm">
+              <button type="button" onclick="notify(&#39;تم إلغاء الطلب.&#39;)" class="px-gutter-md py-gutter-xs rounded border border-status-red text-status-red font-label text-label-md">إلغاء الطلب</button>
+            </div>
+          </article>
+
+          <!-- 5. More Info Needed -->
+          <article class="bg-light-surface-container-lowest border border-amber-gold rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-status-amber-bg text-status-amber font-label text-label-sm">مطلوب معلومات منك</span>
+            <h2 class="font-title text-title-md text-light-on-surface">مطلوب معلومات منك</h2>
+            <div class="bg-light-surface-container-low rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">مكتب إدارة المشاريع • <span class="tabular-nums">08/12/2026</span></span>
+              <p class="font-body text-body-sm text-light-on-surface text-balance">ما المؤشرات المطلوبة بالتحديد؟ وهل التقرير لكل كلية أم إجمالي؟</p>
+            </div>
+            <textarea rows="2" placeholder="اكتب ردك هنا..." class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest font-body text-body-sm"></textarea>
+            <div class="mt-auto flex flex-wrap gap-gutter-xs">
+              <button type="button" onclick="notify(&#39;تم إرسال الرد وإعادة الطلب لمراجعة المكتب.&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">إرسال الرد</button>
+              <button type="button" onclick="notify(&#39;اختر ملفاً لإرفاقه.&#39;)" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant text-light-on-surface font-label text-label-md">إرفاق ملف</button>
+            </div>
+          </article>
+
+          <!-- 6. Gathering Requirements -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">قيد جمع المتطلبات</span>
+            <h2 class="font-title text-title-md text-light-on-surface">قيد جمع المتطلبات</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">محلل الأعمال (سارة الفهد) سيتواصل معك لجمع المتطلبات، ثم تصلك وثيقة المتطلبات (PDF) لاعتمادها.</p>
+          </article>
+
+          <!-- 7. BRD Pending Approval -->
+          <article class="bg-light-surface-container-lowest border border-amber-gold rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-status-amber-bg text-status-amber font-label text-label-sm">وثيقة المتطلبات بانتظار اعتمادك</span>
+            <h2 class="font-title text-title-md text-light-on-surface">وثيقة المتطلبات بانتظار اعتمادك</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">النسخة 1.0 • باقي <strong>4 أيام عمل</strong>.</p>
+            <div class="mt-auto flex flex-wrap gap-gutter-xs pt-gutter-sm">
+              <button type="button" onclick="notify(&#39;فتح ملف وثيقة المتطلبات PDF.&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface font-label text-label-md">فتح الوثيقة</button>
+              <button type="button" onclick="notify(&#39;تم اعتماد وثيقة المتطلبات.&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-light-secondary text-light-on-secondary font-label text-label-md">اعتماد</button>
+              <button type="button" onclick="notify(&#39;تم إرسال طلب التعديل للمحلل.&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface font-label text-label-md">طلب تعديل</button>
+            </div>
+          </article>
+
+          <!-- 8. Assessment -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">قيد التقدير وتحديد طريقة التنفيذ</span>
+            <h2 class="font-title text-title-md text-light-on-surface">قيد التقدير وتحديد طريقة التنفيذ</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">يحدد مكتب المشاريع الحجم والأولوية وطريقة التنفيذ حسب القدرات المتوفرة.</p>
+          </article>
+
+          <!-- 9. Backlog -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">في قائمة التطوير</span>
+            <h2 class="font-title text-title-md text-light-on-surface">في قائمة التطوير</h2>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <div class="bg-light-surface-container-low rounded p-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant block">ترتيبك في القائمة</span>
+                <span class="font-title text-title-md text-light-on-surface tabular-nums">3 من 12</span>
+              </div>
+              <div class="bg-light-surface-container-low rounded p-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant block">الحجم</span>
+                <span class="font-title text-title-md text-light-on-surface">متوسط</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10. In Execution -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-status-green-bg text-status-green font-label text-label-sm">قيد التنفيذ</span>
+            <h2 class="font-title text-title-md text-light-on-surface">قيد التنفيذ</h2>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <div class="bg-light-surface-container-low rounded p-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant block">المرحلة</span>
+                <span class="font-title text-title-md text-light-on-surface">التطوير</span>
+              </div>
+              <div class="bg-light-surface-container-low rounded p-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant block">نسبة الإنجاز</span>
+                <span class="font-title text-title-md text-light-on-surface tabular-nums">65%</span>
+              </div>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant">التسليم المتوقع: <span class="tabular-nums">28/12/2026</span> • الفريق الداخلي</span>
+          </article>
+
+          <!-- 11. Bug Fix -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-status-green-bg text-status-green font-label text-label-sm">قيد الإصلاح</span>
+            <h2 class="font-title text-title-md text-light-on-surface">قيد الإصلاح (خلل برمجي)</h2>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <div class="bg-light-surface-container-low rounded p-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant block">الخطورة</span>
+                <span class="font-title text-title-md text-status-red">عالية</span>
+              </div>
+              <div class="bg-light-surface-container-low rounded p-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant block">المهلة</span>
+                <span class="font-title text-title-md text-light-on-surface">يومان عمل</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 12. External Tendering -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">قيد الطرح لجهة خارجية</span>
+            <h2 class="font-title text-title-md text-light-on-surface">قيد الطرح لجهة خارجية</h2>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <div class="bg-light-surface-container-low rounded p-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant block">نوع الطرح</span>
+                <span class="font-title text-title-md text-light-on-surface">ممارسة</span>
+              </div>
+              <div class="bg-light-surface-container-low rounded p-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant block">المرحلة</span>
+                <span class="font-title text-title-md text-light-on-surface">تقييم العروض</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 13. UAT / Delivery Acceptance -->
+          <article class="bg-light-surface-container-lowest border border-amber-gold rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-status-amber-bg text-status-amber font-label text-label-sm">بانتظار اعتمادك للتسليم</span>
+            <h2 class="font-title text-title-md text-light-on-surface">بانتظار اعتمادك للتسليم</h2>
+            <div class="bg-light-tertiary-container rounded p-gutter-sm">
+              <p class="font-body text-body-sm text-light-on-tertiary-container">إذا لم ترد خلال <strong>5 أيام عمل</strong> يُعتبر التسليم معتمداً تلقائياً ويُغلق الطلب.</p>
+            </div>
+            <div class="mt-auto flex flex-wrap gap-gutter-xs pt-gutter-sm">
+              <button type="button" onclick="notify(&#39;تم اعتماد التسليم وإغلاق الطلب بنجاح.&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-secondary text-light-on-secondary font-label text-label-md">اعتماد التسليم</button>
+              <button type="button" onclick="notify(&#39;تم فتح نموذج الملاحظات لإرسالها لفريق التنفيذ.&#39;)" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant text-light-on-surface font-label text-label-md">لدي ملاحظات</button>
+            </div>
+          </article>
+
+          <!-- 14. Deferred -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-status-grey-bg text-status-grey font-label text-label-sm">مؤجل</span>
+            <h2 class="font-title text-title-md text-light-on-surface">مؤجل</h2>
+            <div class="bg-light-surface-container-low rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">مكتب إدارة المشاريع • <span class="tabular-nums">01/12/2026</span></span>
+              <p class="font-body text-body-sm text-light-on-surface">تأجل الطلب لعدم توفر القدرة حالياً. موعد إعادة النظر: <span class="tabular-nums">01/03/2027</span>.</p>
+            </div>
+          </article>
+
+          <!-- 15. Completed -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-status-green-bg text-status-green font-label text-label-sm">مكتمل</span>
+            <h2 class="font-title text-title-md text-light-on-surface">مكتمل</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">اعتُمد التسليم في <span class="tabular-nums">20/11/2026</span>.</p>
+          </article>
+
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function notify(msg) {
+      var el = document.getElementById('state-toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>
