@@ -447,11 +447,19 @@ body.sidebar-collapsed .nav__link .icon { font-size: 22px; }
 .home-dashboard[open] .icon { transform: rotate(180deg); }
 .home-dashboard .home-charts { margin-top: 10px; }
 
-/* Keep the six Home 3 counters in a compact row. */
+/* Keep the five Home 3 counters in a compact row. */
 .content:has(.home-dashboard) .quick__item { padding: 11px 16px; }
 .content:has(.home-dashboard) .quick__txt strong { font-size: 23px; }
-@media (min-width: 1101px) and (max-width: 1530px) {
-  .content:has(.home-dashboard) .quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1220px) {
+  .content:has(.home-dashboard) .quick { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (861px <= width < 1220px) {
+  .content:has(.home-dashboard) .quick { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .content:has(.home-dashboard) .quick__item { grid-column: span 2; }
+  .content:has(.home-dashboard) .quick__item:nth-last-child(-n+2) { grid-column: span 3; }
+}
+@media (max-width: 860px) {
+  .content:has(.home-dashboard) .quick__item:last-child { grid-column: 1 / -1; }
 }
 
 /* Home 3: circulars run alongside the dashboard and announcements. */
