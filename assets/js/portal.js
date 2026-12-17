@@ -112,3 +112,14 @@ document.addEventListener("click", function (e) {
   var a = e.target.closest('a[href="#"]');
   if (a && !a.classList.contains("icon-btn")) e.preventDefault();
 });
+
+// Unread state belongs to the current page view.
+document.querySelectorAll(".notices").forEach(function (section) {
+  const button = section.querySelector(".notices__read");
+  button.addEventListener("click", function () {
+    section.querySelectorAll(".notice__dot, .notices__count").forEach(function (badge) {
+      badge.remove();
+    });
+    button.disabled = true;
+  });
+});
