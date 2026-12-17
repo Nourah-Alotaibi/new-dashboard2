@@ -141,46 +141,20 @@
         <div class="hero__shapes" aria-hidden="true"><span class="shape-sq"></span><span class="shape-tri"></span><span class="shape-dia"></span><span class="shape-dot"></span></div>
       </section>
 
-      <section class="stack notices" aria-labelledby="notifications-title">
-        <div class="section-head">
-          <h2 class="section-title" id="notifications-title"><span class="diamond" aria-hidden="true"></span>الإشعارات <span class="notices__count" aria-live="polite">3</span></h2>
-          <div class="notices__actions">
-            <button type="button" class="notices__read"><span class="icon" aria-hidden="true">done_all</span>تحديد الكل كمقروء</button>
-            <a href="requests/NotificationsCenter.html">عرض الكل <span class="icon" aria-hidden="true">arrow_back</span></a>
-          </div>
+      <section class="stack" aria-labelledby="quick-title">
+        <h2 class="section-title" id="quick-title" style="font-size:16px">الخدمات السريعة</h2>
+        <style>
+          .quick__item { position: relative; }
+          .qbadge { position: absolute; top: -8px; inset-inline-end: -8px; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--danger); color: #fff; border: 2px solid #fff; font-family: var(--mono); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+        </style>
+        <div class="quick">
+        <a class="card quick__item" href="employee.html"><span class="quick__txt"><small>مهامي</small><strong aria-label="7 جديد">7</strong></span><span class="quick__ic bg-blue"><span class="icon" aria-hidden="true">task_alt</span></span></a>
+        <a class="card quick__item" href="#"><span class="quick__txt"><small>المراسلات</small><strong aria-label="5 جديد">5</strong></span><span class="quick__ic bg-teal"><span class="icon" aria-hidden="true">mail</span></span></a>
+        <a class="card quick__item" href="#"><span class="quick__txt"><small>نظام الحضور والانصراف</small><strong aria-label="4 جديد">4</strong></span><span class="quick__ic bg-amber"><span class="icon" aria-hidden="true">schedule</span></span></a>
+        <a class="card quick__item" href="#"><span class="quick__txt"><small>الخدمات والدعم</small><strong aria-label="2 جديد">2</strong></span><span class="quick__ic bg-amber"><span class="icon" aria-hidden="true">headset_mic</span></span></a>
+        <a class="card quick__item" href="requests/RequestsLanding.html"><span class="quick__txt"><small>طلب خدمة</small><strong aria-label="1 جديد">1</strong></span><span class="quick__ic bg-blue"><span class="icon" aria-hidden="true">assignment</span></span></a>
+        <a class="card quick__item" href="#"><span class="quick__txt"><small>حجز قاعة</small><strong aria-label="2 جديد">2</strong></span><span class="quick__ic bg-teal"><span class="icon" aria-hidden="true">meeting_room</span></span></a>
         </div>
-        <ul class="card notices__list">
-          <li class="notice">
-            <span class="icon notice__icon" aria-hidden="true">event_available</span>
-            <strong>اعتماد الإجازة<span class="notice__dot" role="img" aria-label="غير مقروء"></span></strong><small>منذ ٥ د</small>
-            <span class="notice__desc" title="تمت الموافقة على طلب إجازتك السنوية.">تمت الموافقة على طلب إجازتك السنوية.</span>
-          </li>
-          <li class="notice">
-            <span class="icon notice__icon" aria-hidden="true">mail</span>
-            <strong>مذكرة جديدة<span class="notice__dot" role="img" aria-label="غير مقروء"></span></strong><small>منذ ١٥ د</small>
-            <span class="notice__desc" title="أرسلت الموارد البشرية مذكرة بشأن الدوام.">أرسلت الموارد البشرية مذكرة بشأن الدوام.</span>
-          </li>
-          <li class="notice">
-            <span class="icon notice__icon" aria-hidden="true">groups</span>
-            <strong>تذكير باجتماع<span class="notice__dot" role="img" aria-label="غير مقروء"></span></strong><small>منذ ٣٠ د</small>
-            <span class="notice__desc" title="يبدأ اجتماع الفريق الساعة ١١ صباحًا.">يبدأ اجتماع الفريق الساعة ١١ صباحًا.</span>
-          </li>
-          <li class="notice">
-            <span class="icon notice__icon" aria-hidden="true">task_alt</span>
-            <strong>مهمة جديدة</strong><small>منذ ساعة</small>
-            <span class="notice__desc" title="راجع تقرير الأداء الشهري قبل الأحد.">راجع تقرير الأداء الشهري قبل الأحد.</span>
-          </li>
-          <li class="notice">
-            <span class="icon notice__icon" aria-hidden="true">support_agent</span>
-            <strong>تحديث طلب الدعم</strong><small>منذ ساعتين</small>
-            <span class="notice__desc" title="تم حل مشكلة الاتصال بالشبكة.">تم حل مشكلة الاتصال بالشبكة.</span>
-          </li>
-          <li class="notice">
-            <span class="icon notice__icon" aria-hidden="true">school</span>
-            <strong>التسجيل في ورشة العمل</strong><small>أمس</small>
-            <span class="notice__desc" title="تم تأكيد مقعدك في ورشة الذكاء الاصطناعي.">تم تأكيد مقعدك في ورشة الذكاء الاصطناعي.</span>
-          </li>
-        </ul>
       </section>
 
       <section class="stack" aria-labelledby="ann-title">

@@ -101,46 +101,20 @@
         <div class="hero__shapes" aria-hidden="true"><span class="shape-sq"></span><span class="shape-tri"></span><span class="shape-dia"></span><span class="shape-dot"></span></div>
       </section>
 
-      <section class="stack notices" aria-labelledby="notifications-title">
-        <div class="section-head">
-          <h2 class="section-title" id="notifications-title"><span class="diamond" aria-hidden="true"></span>Notifications <span class="notices__count" aria-live="polite">3</span></h2>
-          <div class="notices__actions">
-            <button type="button" class="notices__read"><span class="icon" aria-hidden="true">done_all</span>Mark all as read</button>
-            <a href="requests/NotificationsCenter.html">View all <span class="icon" aria-hidden="true">arrow_forward</span></a>
-          </div>
+      <section class="stack" aria-labelledby="quick-title">
+        <h2 class="section-title" id="quick-title" style="font-size:16px">Quick Services</h2>
+        <style>
+          .quick__item { position: relative; }
+          .qbadge { position: absolute; top: -8px; inset-inline-end: -8px; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--danger); color: #fff; border: 2px solid #fff; font-family: var(--mono); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+        </style>
+        <div class="quick">
+        <a class="card quick__item" href="employee.html"><span class="quick__txt"><small>My Tasks</small><strong aria-label="7 new">7</strong></span><span class="quick__ic bg-blue"><span class="icon" aria-hidden="true">task_alt</span></span></a>
+        <a class="card quick__item" href="#"><span class="quick__txt"><small>Correspondence</small><strong aria-label="5 new">5</strong></span><span class="quick__ic bg-teal"><span class="icon" aria-hidden="true">mail</span></span></a>
+        <a class="card quick__item" href="#"><span class="quick__txt"><small>Attendance System</small><strong aria-label="4 new">4</strong></span><span class="quick__ic bg-amber"><span class="icon" aria-hidden="true">schedule</span></span></a>
+        <a class="card quick__item" href="#"><span class="quick__txt"><small>Services &amp; Support</small><strong aria-label="2 new">2</strong></span><span class="quick__ic bg-amber"><span class="icon" aria-hidden="true">headset_mic</span></span></a>
+        <a class="card quick__item" href="requests/RequestsLanding.html"><span class="quick__txt"><small>Service Request</small><strong aria-label="1 new">1</strong></span><span class="quick__ic bg-blue"><span class="icon" aria-hidden="true">assignment</span></span></a>
+        <a class="card quick__item" href="#"><span class="quick__txt"><small>Room Booking</small><strong aria-label="2 new">2</strong></span><span class="quick__ic bg-teal"><span class="icon" aria-hidden="true">meeting_room</span></span></a>
         </div>
-        <ul class="card notices__list">
-          <li class="notice">
-            <span class="icon notice__icon" aria-hidden="true">event_available</span>
-            <strong>Leave approved<span class="notice__dot" role="img" aria-label="Unread"></span></strong><small>5 min ago</small>
-            <span class="notice__desc" title="Your annual leave request was approved.">Your annual leave request was approved.</span>
-          </li>
-          <li class="notice">
-            <span class="icon notice__icon" aria-hidden="true">mail</span>
-            <strong>New memo<span class="notice__dot" role="img" aria-label="Unread"></span></strong><small>15 min ago</small>
-            <span class="notice__desc" title="HR shared an update on working hours.">HR shared an update on working hours.</span>
-          </li>
-          <li class="notice">
-            <span class="icon notice__icon" aria-hidden="true">groups</span>
-            <strong>Meeting reminder<span class="notice__dot" role="img" aria-label="Unread"></span></strong><small>30 min ago</small>
-            <span class="notice__desc" title="Your team meeting starts at 11 AM.">Your team meeting starts at 11 AM.</span>
-          </li>
-          <li class="notice">
-            <span class="icon notice__icon" aria-hidden="true">task_alt</span>
-            <strong>New task</strong><small>1 hr ago</small>
-            <span class="notice__desc" title="Review the monthly report by Sunday.">Review the monthly report by Sunday.</span>
-          </li>
-          <li class="notice">
-            <span class="icon notice__icon" aria-hidden="true">support_agent</span>
-            <strong>Support update</strong><small>2 hr ago</small>
-            <span class="notice__desc" title="Your network issue has been resolved.">Your network issue has been resolved.</span>
-          </li>
-          <li class="notice">
-            <span class="icon notice__icon" aria-hidden="true">school</span>
-            <strong>Workshop registration</strong><small>Yesterday</small>
-            <span class="notice__desc" title="Your AI workshop seat is confirmed.">Your AI workshop seat is confirmed.</span>
-          </li>
-        </ul>
       </section>
 
       <section class="stack" aria-labelledby="dashboard-title">
