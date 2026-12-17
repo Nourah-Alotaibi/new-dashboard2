@@ -436,3 +436,11 @@ body.sidebar-collapsed .nav__link .icon { font-size: 22px; }
   .task-summary ul { min-width: 124px; }
   .task-rings { min-width: 116px; }
 }
+
+.home-dashboard summary { list-style: none; cursor: pointer; width: fit-content; }
+.home-dashboard summary::-webkit-details-marker { display: none; }
+.home-dashboard .section-title { font-size: 16px; min-height: 32px; }
+.home-dashboard .diamond { width: 8px; height: 8px; }
+.home-dashboard .icon { font-size: 20px; color: var(--link-live-dark); }
+.home-dashboard[open] .icon { transform: rotate(180deg); }
+.home-dashboard .home-charts { margin-top: 10px; }
