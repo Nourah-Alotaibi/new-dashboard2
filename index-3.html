@@ -157,49 +157,49 @@
         </div>
       </section>
 
-      <details class="home-dashboard" open>
-        <summary>
-          <h2 class="section-title" id="dashboard-title"><span class="diamond" aria-hidden="true"></span>لوحتي<span class="icon" aria-hidden="true">expand_more</span></h2>
-        </summary>
-        <div class="home-charts">
-          <article class="card home-chart">
-            <h3>حالة مهامي</h3>
-            <div class="task-summary">
-              <div class="task-rings">
-                <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="9" transform="rotate(-90)">
-                  <circle cx="60" cy="60" r="54" stroke="#edf1f6"/>
-                  <circle class="series-0" cx="60" cy="60" r="54" pathLength="100" stroke="currentColor" stroke-linecap="round" stroke-dasharray="50 100"/>
-                  <circle cx="60" cy="60" r="41" stroke="#edf1f6"/>
-                  <circle class="series-1" cx="60" cy="60" r="41" pathLength="100" stroke="currentColor" stroke-linecap="round" stroke-dasharray="30 100"/>
-                  <circle cx="60" cy="60" r="28" stroke="#edf1f6"/>
-                  <circle class="series-2" cx="60" cy="60" r="28" pathLength="100" stroke="currentColor" stroke-linecap="round" stroke-dasharray="20 100"/>
-                </svg>
-                <b>20</b>الإجمالي
-              </div>
-              <ul>
-                <li><i class="series-0"></i>مكتملة<b>10</b></li>
-                <li><i class="series-1"></i>قيد التنفيذ<b>6</b></li>
-                <li><i class="series-2"></i>لم تبدأ<b>4</b></li>
-              </ul>
+      <div class="home-overview">
+        <div class="home-feed">
+          <details class="home-dashboard" open>
+            <summary>
+              <h2 class="section-title" id="dashboard-title"><span class="diamond" aria-hidden="true"></span>لوحتي<span class="icon" aria-hidden="true">expand_more</span></h2>
+            </summary>
+            <div class="home-charts">
+              <article class="card home-chart">
+                <h3>حالة مهامي</h3>
+                <div class="task-summary">
+                  <div class="task-rings">
+                    <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="9" transform="rotate(-90)">
+                      <circle cx="60" cy="60" r="54" stroke="#edf1f6"/>
+                      <circle class="series-0" cx="60" cy="60" r="54" pathLength="100" stroke="currentColor" stroke-linecap="round" stroke-dasharray="50 100"/>
+                      <circle cx="60" cy="60" r="41" stroke="#edf1f6"/>
+                      <circle class="series-1" cx="60" cy="60" r="41" pathLength="100" stroke="currentColor" stroke-linecap="round" stroke-dasharray="30 100"/>
+                      <circle cx="60" cy="60" r="28" stroke="#edf1f6"/>
+                      <circle class="series-2" cx="60" cy="60" r="28" pathLength="100" stroke="currentColor" stroke-linecap="round" stroke-dasharray="20 100"/>
+                    </svg>
+                    <b>20</b>الإجمالي
+                  </div>
+                  <ul>
+                    <li><i class="series-0"></i>مكتملة<b>10</b></li>
+                    <li><i class="series-1"></i>قيد التنفيذ<b>6</b></li>
+                    <li><i class="series-2"></i>لم تبدأ<b>4</b></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="card home-chart">
+                <h3>صندوق مراسلاتي</h3>
+                <ul class="mail-summary">
+                  <li>الوارد غير المقروء<b>4</b><div class="series-0" style="--value:4"></div></li>
+                  <li>المذكرات الصادرة<b>12</b><div class="series-1" style="--value:12"></div></li>
+                  <li>المسودات<b>2</b><div class="series-2" style="--value:2"></div></li>
+                </ul>
+              </article>
             </div>
-          </article>
-          <article class="card home-chart">
-            <h3>صندوق مراسلاتي</h3>
-            <ul class="mail-summary">
-              <li>الوارد غير المقروء<b>4</b><div class="series-0" style="--value:4"></div></li>
-              <li>المذكرات الصادرة<b>12</b><div class="series-1" style="--value:12"></div></li>
-              <li>المسودات<b>2</b><div class="series-2" style="--value:2"></div></li>
-            </ul>
-          </article>
-        </div>
-      </details>
+          </details>
 
-      <section class="stack" aria-labelledby="ann-title">
-        <div class="section-head">
-          <h2 class="section-title" id="ann-title"><span class="diamond" aria-hidden="true"></span>الإعلانات والتعاميم</h2>
-        </div>
-        <div class="grid-home">
-          <div class="stack">
+          <section class="stack" aria-labelledby="ann-title">
+            <div class="section-head">
+              <h2 class="section-title" id="ann-title"><span class="diamond" aria-hidden="true"></span>الإعلانات والتعاميم</h2>
+            </div>
             <a class="card feature" href="announcement.html">
               <div class="cover cover--feature"><img src="assets/img/innovation-center.jpg" alt="افتتاح مركز الابتكار والتحول الرقمي في الحرم الجامعي الرئيسي"></div>
               <div class="feature__body">
@@ -208,35 +208,58 @@
                 <p class="feature__text">ندعو جميع أعضاء الهيئة الإدارية والأكاديمية لحضور حفل الافتتاح الرسمي والتعرف على الخدمات الذكية الجديدة يوم الاثنين الساعة 10:00 صباحاً في المبنى الرئيسي.</p>
               </div>
             </a>
-          </div>
-          <aside class="card circulars" aria-labelledby="circ-title">
-            <div class="circulars__head"><h3 id="circ-title">آخر التعاميم</h3><span>5 تعاميم</span></div>
-            <ul class="circ-list">
-            <li><a class="circ-item" href="circular.html">
-              <span class="date-chip"><b>10</b><small>ديسمبر</small></span>
-              <span><p class="circ-item__title">مواعيد العمل الجديدة</p><p class="circ-item__sub">الأحد–الخميس، 08:00 ص – 02:30 م</p><p class="circ-item__time">الخميس • 09:00 ص</p></span>
-            </a></li>
-            <li><a class="circ-item" href="circular.html">
-              <span class="date-chip"><b>08</b><small>ديسمبر</small></span>
-              <span><p class="circ-item__title">إغلاق طلبات الإجازات السنوية</p><p class="circ-item__sub">يرجى تقديم الطلبات قبل 20/12/2026</p><p class="circ-item__time">الثلاثاء • 11:15 ص</p></span>
-            </a></li>
-            <li><a class="circ-item" href="circular.html">
-              <span class="date-chip"><b>05</b><small>ديسمبر</small></span>
-              <span><p class="circ-item__title">تحديث سياسة الأمن السيبراني</p><p class="circ-item__sub">تفعيل المصادقة الثنائية لجميع الحسابات</p><p class="circ-item__time">السبت • 10:00 ص</p></span>
-            </a></li>
-            <li><a class="circ-item" href="circular.html">
-              <span class="date-chip"><b>02</b><small>ديسمبر</small></span>
-              <span><p class="circ-item__title">تقييم الأداء السنوي 2026</p><p class="circ-item__sub">فتح بوابة التقييم الذاتي لرؤساء الأقسام</p><p class="circ-item__time">الأربعاء • 08:45 ص</p></span>
-            </a></li>
-            <li><a class="circ-item" href="circular.html">
-              <span class="date-chip"><b>28</b><small>نوفمبر</small></span>
-              <span><p class="circ-item__title">صيانة مواقف مبنى الإدارة</p><p class="circ-item__sub">تحويل الدخول مؤقتاً إلى البوابة الشرقية</p><p class="circ-item__time">الخميس • 01:20 م</p></span>
-            </a></li>
-            </ul>
-            <a class="btn btn--primary btn--block" href="circular.html">المزيد من التعاميم <span class="icon" aria-hidden="true">arrow_back</span></a>
-          </aside>
+            <div class="thumbs">
+              <article class="card thumb">
+                <div class="cover cover--thumb"><img src="assets/img/ai-workshop.jpg" alt="" loading="lazy"></div>
+                <div class="thumb__body">
+                  <h3 class="thumb__title">ورشة أدوات البحث والذكاء الاصطناعي</h3>
+                  <time class="meta" dir="ltr" datetime="2026-12-22">22/12/2026</time>
+                </div>
+              </article>
+              <article class="card thumb">
+                <div class="cover cover--thumb"><img src="assets/img/access-card.jpg" alt="" loading="lazy"></div>
+                <div class="thumb__body">
+                  <h3 class="thumb__title">تحديث بطاقات الدخول الذكية للموظفين</h3>
+                  <time class="meta" dir="ltr" datetime="2026-12-20">20/12/2026</time>
+                </div>
+              </article>
+              <article class="card thumb">
+                <div class="cover cover--thumb"><img src="assets/img/forum.jpg" alt="" loading="lazy"></div>
+                <div class="thumb__body">
+                  <h3 class="thumb__title">فيديو تعريفي: جولة في مختبرات التحول الرقمي 2026</h3>
+                  <time class="meta" dir="ltr" datetime="2026-12-18">18/12/2026</time>
+                </div>
+              </article>
+            </div>
+          </section>
         </div>
-      </section>
+        <aside class="card circulars" aria-labelledby="circ-title">
+          <div class="circulars__head"><h3 id="circ-title">آخر التعاميم</h3><span>5 تعاميم</span></div>
+          <ul class="circ-list">
+          <li><a class="circ-item" href="circular.html">
+            <span class="date-chip"><b>10</b><small>ديسمبر</small></span>
+            <span><p class="circ-item__title">مواعيد العمل الجديدة</p><p class="circ-item__sub">الأحد–الخميس، 08:00 ص – 02:30 م</p><p class="circ-item__time">الخميس • 09:00 ص</p></span>
+          </a></li>
+          <li><a class="circ-item" href="circular.html">
+            <span class="date-chip"><b>08</b><small>ديسمبر</small></span>
+            <span><p class="circ-item__title">إغلاق طلبات الإجازات السنوية</p><p class="circ-item__sub">يرجى تقديم الطلبات قبل 20/12/2026</p><p class="circ-item__time">الثلاثاء • 11:15 ص</p></span>
+          </a></li>
+          <li><a class="circ-item" href="circular.html">
+            <span class="date-chip"><b>05</b><small>ديسمبر</small></span>
+            <span><p class="circ-item__title">تحديث سياسة الأمن السيبراني</p><p class="circ-item__sub">تفعيل المصادقة الثنائية لجميع الحسابات</p><p class="circ-item__time">السبت • 10:00 ص</p></span>
+          </a></li>
+          <li><a class="circ-item" href="circular.html">
+            <span class="date-chip"><b>02</b><small>ديسمبر</small></span>
+            <span><p class="circ-item__title">تقييم الأداء السنوي 2026</p><p class="circ-item__sub">فتح بوابة التقييم الذاتي لرؤساء الأقسام</p><p class="circ-item__time">الأربعاء • 08:45 ص</p></span>
+          </a></li>
+          <li><a class="circ-item" href="circular.html">
+            <span class="date-chip"><b>28</b><small>نوفمبر</small></span>
+            <span><p class="circ-item__title">صيانة مواقف مبنى الإدارة</p><p class="circ-item__sub">تحويل الدخول مؤقتاً إلى البوابة الشرقية</p><p class="circ-item__time">الخميس • 01:20 م</p></span>
+          </a></li>
+          </ul>
+          <a class="btn btn--primary btn--block" href="circular.html">المزيد من التعاميم <span class="icon" aria-hidden="true">arrow_back</span></a>
+        </aside>
+      </div>
 
     </main>
     <footer class="footer">

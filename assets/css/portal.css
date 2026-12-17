@@ -456,3 +456,26 @@ body.sidebar-collapsed .nav__link .icon { font-size: 22px; }
 @media (min-width: 1101px) and (max-width: 1530px) {
   .content:has(.home-dashboard) .quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Home 3: circulars run alongside the dashboard and announcements. */
+.home-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 308px;
+  gap: 24px;
+}
+.home-feed { display: grid; min-width: 0; gap: 24px; align-content: start; }
+.home-feed .cover--feature { height: clamp(180px, 13vw, 250px); }
+.home-feed .feature__body { padding: 14px 20px 16px; }
+.home-feed .cover--thumb { height: 112px; }
+.home-feed .thumb__body { padding: 12px 14px; gap: 6px; }
+.home-overview .circ-list { display: flex; flex-direction: column; flex: 1; }
+.home-overview .circ-list li { flex: 1; display: flex; align-items: center; }
+.home-overview .circ-item { width: 100%; }
+@media (max-width: 1299px) {
+  .home-overview { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .home-feed .thumb { flex-direction: row; }
+  .home-feed .cover--thumb { width: 32%; flex: none; height: auto; min-height: 96px; }
+  .home-feed .cover--thumb img { position: absolute; inset: 0; }
+}

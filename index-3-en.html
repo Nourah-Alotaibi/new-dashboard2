@@ -117,49 +117,49 @@
         </div>
       </section>
 
-      <details class="home-dashboard" open>
-        <summary>
-          <h2 class="section-title" id="dashboard-title"><span class="diamond" aria-hidden="true"></span>My Dashboard<span class="icon" aria-hidden="true">expand_more</span></h2>
-        </summary>
-        <div class="home-charts">
-          <article class="card home-chart">
-            <h3>My Task Status</h3>
-            <div class="task-summary">
-              <div class="task-rings">
-                <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="9" transform="rotate(-90)">
-                  <circle cx="60" cy="60" r="54" stroke="#edf1f6"/>
-                  <circle class="series-0" cx="60" cy="60" r="54" pathLength="100" stroke="currentColor" stroke-linecap="round" stroke-dasharray="50 100"/>
-                  <circle cx="60" cy="60" r="41" stroke="#edf1f6"/>
-                  <circle class="series-1" cx="60" cy="60" r="41" pathLength="100" stroke="currentColor" stroke-linecap="round" stroke-dasharray="30 100"/>
-                  <circle cx="60" cy="60" r="28" stroke="#edf1f6"/>
-                  <circle class="series-2" cx="60" cy="60" r="28" pathLength="100" stroke="currentColor" stroke-linecap="round" stroke-dasharray="20 100"/>
-                </svg>
-                <b>20</b>Total
-              </div>
-              <ul>
-                <li><i class="series-0"></i>Completed<b>10</b></li>
-                <li><i class="series-1"></i>In progress<b>6</b></li>
-                <li><i class="series-2"></i>Not started<b>4</b></li>
-              </ul>
+      <div class="home-overview">
+        <div class="home-feed">
+          <details class="home-dashboard" open>
+            <summary>
+              <h2 class="section-title" id="dashboard-title"><span class="diamond" aria-hidden="true"></span>My Dashboard<span class="icon" aria-hidden="true">expand_more</span></h2>
+            </summary>
+            <div class="home-charts">
+              <article class="card home-chart">
+                <h3>My Task Status</h3>
+                <div class="task-summary">
+                  <div class="task-rings">
+                    <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="9" transform="rotate(-90)">
+                      <circle cx="60" cy="60" r="54" stroke="#edf1f6"/>
+                      <circle class="series-0" cx="60" cy="60" r="54" pathLength="100" stroke="currentColor" stroke-linecap="round" stroke-dasharray="50 100"/>
+                      <circle cx="60" cy="60" r="41" stroke="#edf1f6"/>
+                      <circle class="series-1" cx="60" cy="60" r="41" pathLength="100" stroke="currentColor" stroke-linecap="round" stroke-dasharray="30 100"/>
+                      <circle cx="60" cy="60" r="28" stroke="#edf1f6"/>
+                      <circle class="series-2" cx="60" cy="60" r="28" pathLength="100" stroke="currentColor" stroke-linecap="round" stroke-dasharray="20 100"/>
+                    </svg>
+                    <b>20</b>Total
+                  </div>
+                  <ul>
+                    <li><i class="series-0"></i>Completed<b>10</b></li>
+                    <li><i class="series-1"></i>In progress<b>6</b></li>
+                    <li><i class="series-2"></i>Not started<b>4</b></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="card home-chart">
+                <h3>My Mailbox</h3>
+                <ul class="mail-summary">
+                  <li>Unread inbox<b>4</b><div class="series-0" style="--value:4"></div></li>
+                  <li>Memos issued<b>12</b><div class="series-1" style="--value:12"></div></li>
+                  <li>Drafts<b>2</b><div class="series-2" style="--value:2"></div></li>
+                </ul>
+              </article>
             </div>
-          </article>
-          <article class="card home-chart">
-            <h3>My Mailbox</h3>
-            <ul class="mail-summary">
-              <li>Unread inbox<b>4</b><div class="series-0" style="--value:4"></div></li>
-              <li>Memos issued<b>12</b><div class="series-1" style="--value:12"></div></li>
-              <li>Drafts<b>2</b><div class="series-2" style="--value:2"></div></li>
-            </ul>
-          </article>
-        </div>
-      </details>
+          </details>
 
-      <section class="stack" aria-labelledby="ann-title">
-        <div class="section-head">
-          <h2 class="section-title" id="ann-title"><span class="diamond" aria-hidden="true"></span>Announcements &amp; Circulars</h2>
-        </div>
-        <div class="grid-home">
-          <div class="stack">
+          <section class="stack" aria-labelledby="ann-title">
+            <div class="section-head">
+              <h2 class="section-title" id="ann-title"><span class="diamond" aria-hidden="true"></span>Announcements &amp; Circulars</h2>
+            </div>
             <a class="card feature" href="announcement.html">
               <div class="cover cover--feature"><img src="assets/img/innovation-center.jpg" alt="Opening of the Innovation and Digital Transformation Center"></div>
               <div class="feature__body">
@@ -168,35 +168,58 @@
                 <p class="feature__text">All faculty and administrative staff are invited to attend the official opening ceremony and explore the new smart campus services on Monday at 10:00 AM.</p>
               </div>
             </a>
-          </div>
-          <aside class="card circulars" aria-labelledby="circ-title">
-            <div class="circulars__head"><h3 id="circ-title">Latest Circulars</h3><span>5 items</span></div>
-            <ul class="circ-list">
-            <li><a class="circ-item" href="circular.html">
-              <span class="date-chip"><b>10</b><small>Dec</small></span>
-              <span><p class="circ-item__title">Updated Working Hours</p><p class="circ-item__sub">Sun–Thu, 08:00 AM – 02:30 PM</p><p class="circ-item__time">Thu • 09:00 AM</p></span>
-            </a></li>
-            <li><a class="circ-item" href="circular.html">
-              <span class="date-chip"><b>08</b><small>Dec</small></span>
-              <span><p class="circ-item__title">Annual Leave Cutoff Notice</p><p class="circ-item__sub">Submit requests before 20/12/2026</p><p class="circ-item__time">Tue • 11:15 AM</p></span>
-            </a></li>
-            <li><a class="circ-item" href="circular.html">
-              <span class="date-chip"><b>05</b><small>Dec</small></span>
-              <span><p class="circ-item__title">Cybersecurity Policy Update</p><p class="circ-item__sub">MFA mandatory for all staff accounts</p><p class="circ-item__time">Sat • 10:00 AM</p></span>
-            </a></li>
-            <li><a class="circ-item" href="circular.html">
-              <span class="date-chip"><b>02</b><small>Dec</small></span>
-              <span><p class="circ-item__title">2026 Annual Appraisal Cycle</p><p class="circ-item__sub">Self-assessment portal open for heads</p><p class="circ-item__time">Wed • 08:45 AM</p></span>
-            </a></li>
-            <li><a class="circ-item" href="circular.html">
-              <span class="date-chip"><b>28</b><small>Nov</small></span>
-              <span><p class="circ-item__title">Admin Parking Maintenance</p><p class="circ-item__sub">Temporary access via East Gate</p><p class="circ-item__time">Thu • 01:20 PM</p></span>
-            </a></li>
-            </ul>
-            <a class="btn btn--primary btn--block" href="circular.html">More Circulars <span class="icon" aria-hidden="true">arrow_forward</span></a>
-          </aside>
+            <div class="thumbs">
+              <article class="card thumb">
+                <div class="cover cover--thumb"><img src="assets/img/ai-workshop.jpg" alt="" loading="lazy"></div>
+                <div class="thumb__body">
+                  <h3 class="thumb__title">Research Tools and AI Workshop</h3>
+                  <time class="meta" dir="ltr" datetime="2026-12-22">22/12/2026</time>
+                </div>
+              </article>
+              <article class="card thumb">
+                <div class="cover cover--thumb"><img src="assets/img/access-card.jpg" alt="" loading="lazy"></div>
+                <div class="thumb__body">
+                  <h3 class="thumb__title">Staff Smart Access Card Update</h3>
+                  <time class="meta" dir="ltr" datetime="2026-12-20">20/12/2026</time>
+                </div>
+              </article>
+              <article class="card thumb">
+                <div class="cover cover--thumb"><img src="assets/img/forum.jpg" alt="" loading="lazy"></div>
+                <div class="thumb__body">
+                  <h3 class="thumb__title">Video Tour of the Digital Transformation Labs 2026</h3>
+                  <time class="meta" dir="ltr" datetime="2026-12-18">18/12/2026</time>
+                </div>
+              </article>
+            </div>
+          </section>
         </div>
-      </section>
+        <aside class="card circulars" aria-labelledby="circ-title">
+          <div class="circulars__head"><h3 id="circ-title">Latest Circulars</h3><span>5 items</span></div>
+          <ul class="circ-list">
+          <li><a class="circ-item" href="circular.html">
+            <span class="date-chip"><b>10</b><small>Dec</small></span>
+            <span><p class="circ-item__title">Updated Working Hours</p><p class="circ-item__sub">Sun–Thu, 08:00 AM – 02:30 PM</p><p class="circ-item__time">Thu • 09:00 AM</p></span>
+          </a></li>
+          <li><a class="circ-item" href="circular.html">
+            <span class="date-chip"><b>08</b><small>Dec</small></span>
+            <span><p class="circ-item__title">Annual Leave Cutoff Notice</p><p class="circ-item__sub">Submit requests before 20/12/2026</p><p class="circ-item__time">Tue • 11:15 AM</p></span>
+          </a></li>
+          <li><a class="circ-item" href="circular.html">
+            <span class="date-chip"><b>05</b><small>Dec</small></span>
+            <span><p class="circ-item__title">Cybersecurity Policy Update</p><p class="circ-item__sub">MFA mandatory for all staff accounts</p><p class="circ-item__time">Sat • 10:00 AM</p></span>
+          </a></li>
+          <li><a class="circ-item" href="circular.html">
+            <span class="date-chip"><b>02</b><small>Dec</small></span>
+            <span><p class="circ-item__title">2026 Annual Appraisal Cycle</p><p class="circ-item__sub">Self-assessment portal open for heads</p><p class="circ-item__time">Wed • 08:45 AM</p></span>
+          </a></li>
+          <li><a class="circ-item" href="circular.html">
+            <span class="date-chip"><b>28</b><small>Nov</small></span>
+            <span><p class="circ-item__title">Admin Parking Maintenance</p><p class="circ-item__sub">Temporary access via East Gate</p><p class="circ-item__time">Thu • 01:20 PM</p></span>
+          </a></li>
+          </ul>
+          <a class="btn btn--primary btn--block" href="circular.html">More Circulars <span class="icon" aria-hidden="true">arrow_forward</span></a>
+        </aside>
+      </div>
 
     </main>
     <footer class="footer">
